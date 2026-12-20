@@ -1,0 +1,53 @@
+{
+  "name": "algotrack",
+  "displayName": "AlgoTrack: DSA Practice Tracker",
+  "description": "Track your DSA and competitive-programming practice in VS Code: log LeetCode, Codeforces, GFG, AtCoder and CSES problems, keep streaks, see topic coverage and revise with spaced repetition.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "author": { "name": "Imudaypamu", "url": "https://github.com/Imudaypamu" },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#2b2366", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/algotrack.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/algotrack/issues" },
+  "homepage": "https://github.com/Imudaypamu/algotrack#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Education", "Visualization", "Other"],
+  "keywords": ["dsa", "leetcode", "codeforces", "competitive programming", "spaced repetition", "streak", "interview prep", "placements", "algorithms", "students"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "algotrack.dashboard", "title": "Open Dashboard", "category": "AlgoTrack", "icon": "$(graph)" },
+      { "command": "algotrack.log", "title": "Log a Problem…", "category": "AlgoTrack", "icon": "$(add)" },
+      { "command": "algotrack.logFromFile", "title": "Log This Solution", "category": "AlgoTrack" },
+      { "command": "algotrack.reviewOne", "title": "Review Problem", "category": "AlgoTrack" },
+      { "command": "algotrack.reviewDue", "title": "Review Due Problems", "category": "AlgoTrack" },
+      { "command": "algotrack.demo", "title": "Open Demo Dashboard", "category": "AlgoTrack" },
+      { "command": "algotrack.exitDemo", "title": "Leave Demo Mode", "category": "AlgoTrack" },
+      { "command": "algotrack.openLogFile", "title": "Open Log File (JSON)", "category": "AlgoTrack" },
+      { "command": "algotrack.setGoals", "title": "Set Daily & Weekly Goals… ✦", "category": "AlgoTrack" },
+      { "command": "algotrack.exportMarkdown", "title": "Export Progress Report (Markdown) ✦", "category": "AlgoTrack" },
+      { "command": "algotrack.exportCsv", "title": "Export Problems (CSV) ✦", "category": "AlgoTrack" },
+      { "command": "algotrack.premium", "title": "Basic & Premium…", "category": "AlgoTrack", "icon": "$(sparkle)" },
+      { "command": "algotrack.enterLicense", "title": "Enter Premium Licence Key…", "category": "AlgoTrack" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "algotrack.reviewOne", "when": "false" },
+        { "command": "algotrack.logFromFile", "when": "false" }
+      ],
+      "editor/context": [{ "command": "algotrack.log", "group": "9_algotrack" }]
+    },
+    "keybindings": [{ "command": "algotrack.log", "key": "ctrl+alt+l", "mac": "cmd+alt+l" }],
+    "configuration": {
+      "title": "AlgoTrack",
+      "properties": {
+        "algotrack.logFile": { "type": "string", "default": "", "markdownDescription": "Where your log is saved. Empty = VS Code's private storage. Set a workspace-relative path such as `.algotrack/log.json` to keep your progress in your solutions repo and track it with git." },
+        "algotrack.codeLens": { "type": "boolean", "default": true, "description": "Show \"Log as solved\" and review buttons on solution files that start with a problem link." },
+        "algotrack.showStatusBar": { "type": "boolean", "default": true, "description": "Show the streak and due-revision count in the status bar." },
+        "algotrack.reportName": { "type": "string", "default": "", "description": "Name used in the exported progress report title." }
+      }
+    }
+  }
+}
